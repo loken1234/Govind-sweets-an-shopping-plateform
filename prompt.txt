@@ -1,0 +1,1016 @@
+================================================================================
+GOVIND SWEETS — ECOMMERCE WEBSITE PROMPTS (IMPROVED & RESTRICTED)
+================================================================================
+SCOPE: This website contains ONLY these pages:
+  1. Product Listing Page
+  2. Product Detail Page
+  3. Cart Page
+  4. Checkout Page
+  5. Login Page
+  6. Registration Page
+  7. Address Management Page (inside checkout flow)
+
+NO Dashboard, NO wishlist, NO blogs, NO tickets, NO admin panel frontend.
+Backend serves ONLY the API endpoints needed for the above 6 pages.
+Data source: govindsweets.postman_collection(1).json + MongoDB Atlas
+================================================================================
+
+
+================================================================================
+BACKEND PROMPT 1: Project Setup, Database & Auth API
+================================================================================
+
+Build a Node.js + Express REST API backend for "Govind Sweets" ecommerce website.
+Connect to MongoDB Atlas using the connection string from the .env file.
+Parse the file "govindsweets.postman_collection(1).json" to understand the API
+structure and implement only the endpoints required for the 6 pages listed above.
+
+TECH STACK:
+- Node.js + Express.js
+- MongoDB Atlas + Mongoose ODM
+- JWT (jsonwebtoken) for authentication
+- bcryptjs for password hashing
+- multer for image file uploads
+- express-validator for input validation
+- cors, morgan, dotenv
+- nodemon for development
+
+PROJECT STRUCTURE:
+backend/
+├── server.js               ← Express app entry, connects DB, mounts routes
+├── .env                    ← PORT, MONGODB_URL, JWT_SECRET
+├── config/
+│   └── db.js               ← Mongoose connection to MongoDB Atlas
+├── models/
+│   ├── User.js             ← Customer model
+│   ├── Product.js          ← Product with variants
+│   ├── Category.js         ← Product categories
+│   ├── Brand.js            ← Product brands
+│   ├── Cart.js             ← Cart (per user)
+│   ├── Order.js            ← Orders with items + address
+│   ├── Address.js          ← Saved addresses per user
+│   └── Slider.js           ← Hero sliders for home
+├── routes/
+│   ├── auth.routes.js      ← Login, Register, Logout, Forgot/Reset Password
+│   ├── product.routes.js   ← Product listing, filters, product detail
+│   ├── cart.routes.js      ← View, Add, Update, Remove, Clear cart
+│   ├── order.routes.js     ← Place order, get order by ID
+│   └── address.routes.js   ← CRUD for customer saved addresses
+├── controllers/
+│   ├── auth.controller.js
+│   ├── product.controller.js
+│   ├── cart.controller.js
+│   ├── order.controller.js
+│   └── address.controller.js
+├── middleware/
+│   ├── auth.middleware.js  ← JWT verification middleware
+│   └── error.middleware.js ← Global error handler
+├── utils/
+│   ├── response.js         ← Standard API response format {success, message, data}
+│   └── jwt.js              ← Generate and verify tokens
+└── package.json
+
+MONGOOSE MODELS:
+
+User Model (models/User.js):
+  - name (String, required)
+  - email (String, required, unique)
+  - phone (String, required)
+  - gender (String: male/female/other)
+  - occupation (String)
+  - pincode (String)
+  - city (String)
+  - state (String)
+  - password (String, hashed with bcrypt)
+  - role (String: customer/admin, default: customer)
+  - status (String: active/inactive, default: active)
+  - createdAt, updatedAt (timestamps)
+
+Product Model (models/Product.js):
+  - name (String, required)
+  - slug (String, unique)
+  - description (String)
+  - category_id (ObjectId ref Category)
+  - brand_id (ObjectId ref Brand)
+  - main_image (String, URL)
+  - is_featured (Boolean)
+  - is_trending (Boolean)
+  - is_new_arrival (Boolean)
+  - status (Number: 1=active, 0=inactive)
+  - meta_title, meta_description, meta_keywords (String)
+  - variants: Array of:
+      - sku (String)
+      - price (Number)
+      - sale_price (Number)
+      - stock (Number)
+      - size_id (String)
+      - images: [String]
+      - status (Number)
+  - createdAt, updatedAt (timestamps)
+
+Category Model (models/Category.js):
+  - name (String, required)
+  - slug (String, unique)
+  - image (String)
+  - parent_id (ObjectId ref Category, nullable)
+  - status (Number)
+
+Brand Model (models/Brand.js):
+  - name (String, required)
+  - slug (String)
+  - logo (String)
+  - description (String)
+  - status (Number)
+
+Cart Model (models/Cart.js):
+  - user_id (ObjectId ref User)
+  - items: Array of:
+      - product_id (ObjectId ref Product)
+      - variant_index (Number)
+      - quantity (Number)
+      - price (Number)
+  - createdAt, updatedAt (timestamps)
+
+Order Model (models/Order.js):
+  - user_id (ObjectId ref User)
+  - items: Array of:
+      - product_id (ObjectId ref Product)
+      - product_name (String)
+      - variant_sku (String)
+      - quantity (Number)
+      - price (Number)
+  - address (Object: full address snapshot)
+  - payment_method (String: COD)
+  - payment_status (String: pending/paid)
+  - order_status (String: pending/confirmed/shipped/delivered/cancelled)
+  - subtotal (Number)
+  - delivery_charge (Number)
+  - tax (Number)
+  - total (Number)
+  - createdAt, updatedAt (timestamps)
+
+Address Model (models/Address.js):
+  - user_id (ObjectId ref User)
+  - name (String, required)
+  - phone (String, required)
+  - address_line (String, required)
+  - city (String, required)
+  - state (String, required)
+  - pincode (String, required)
+  - is_default (Boolean, default: false)
+
+Slider Model (models/Slider.js):
+  - title (String)
+  - image (String)
+  - url (String)
+  - status (Number)
+
+AUTH ENDPOINTS to implement:
+  POST /api/customer/register  → Register new customer (hash password, save to DB)
+  POST /api/login              → Login (return JWT token + user info)
+  POST /api/logout             → Logout (client clears token, no server action needed)
+  POST /api/forgot-password    → Accept email, return success message (mock email)
+  POST /api/reset-password     → Accept token + new password, update in DB
+  POST /api/change-password    → Auth required, update password
+
+REQUEST/RESPONSE FORMAT:
+All responses must follow this structure:
+  Success: { "success": true, "message": "...", "data": {...} }
+  Error:   { "success": false, "message": "...", "errors": [...] }
+
+SEED DATA:
+On first run, seed the database with:
+  - 5 categories: Kaju Sweets, Chocolate Sweets, Festival Specials, Dry Fruit Sweets, Sugar Free
+  - 3 brands: Govind Sweets, Premium, Classic
+  - 10 sample products (Indian sweets: Kaju Katli, Gulab Jamun, Rasgulla, Ladoo, Barfi, etc.)
+    Each product with 2-3 variants (250g, 500g, 1kg) and prices in INR
+  - 2 sliders with title and placeholder image URL
+  - 1 admin user: email=admin@govindsweets.com, password=admin123
+  - 1 test customer: email=customer@gmail.com, password=123456
+
+IMPORTANT CONFIGURATIONS:
+  - PORT=5000
+  - Enable CORS for http://localhost:3000 (React dev server)
+  - JWT_SECRET from .env
+  - MONGODB_URL from .env (already set as mongodb_url)
+  - Upload folder: backend/uploads/ (static served at /uploads)
+  - All list endpoints support: ?page=1&limit=12&search=&category_id=&brand_id=
+
+
+================================================================================
+BACKEND PROMPT 2: Product, Cart & Address API
+================================================================================
+
+Continue building the Govind Sweets backend. Implement all product, cart, and
+address API endpoints that power the Product Listing, Product Detail, Cart,
+and Address pages. All endpoints that require login must use the JWT auth
+middleware created in Prompt 1.
+
+PRODUCT ENDPOINTS (routes/product.routes.js):
+
+  GET  /api/products
+    → List all active products
+    → Query params: page, limit, search, category_id, brand_id, is_featured,
+                    is_trending, is_new_arrival, sort (price_asc, price_desc, newest)
+    → Populate: category name, brand name
+    → Return: { success, data: { products: [...], total, page, pages } }
+
+  GET  /api/products/:id
+    → Get single product by ID or slug
+    → Populate: category, brand
+    → Return full product with all variants and images
+
+  GET  /api/categories
+    → List all active categories
+    → Return: { success, data: [{ _id, name, slug, image }] }
+
+  GET  /api/brands
+    → List all active brands
+    → Return: { success, data: [{ _id, name, slug, logo }] }
+
+  GET  /api/sliders
+    → List all active sliders for homepage hero section
+    → Return: { success, data: [...sliders] }
+
+CART ENDPOINTS (routes/cart.routes.js) — All require JWT auth:
+
+  GET  /api/cart
+    → Get current user's cart
+    → Populate product details (name, main_image, variants)
+    → Calculate subtotal per item and cart total
+    → Return: { success, data: { items: [...], subtotal, delivery_charge, tax, total } }
+
+  POST /api/cart/add
+    → Add item to cart or increase quantity if exists
+    → Body: { product_id, variant_index, quantity }
+    → Validate: product exists, variant exists, stock available
+    → Return updated cart
+
+  PUT  /api/cart/update/:itemId
+    → Update quantity of a cart item
+    → Body: { quantity }
+    → Validate stock
+    → Return updated cart
+
+  DELETE /api/cart/remove/:itemId
+    → Remove single item from cart
+    → Return updated cart
+
+  DELETE /api/cart/clear
+    → Remove all items from cart
+    → Return empty cart
+
+ADDRESS ENDPOINTS (routes/address.routes.js) — All require JWT auth:
+
+  GET  /api/addresses
+    → Get all saved addresses for logged-in user
+    → Return: { success, data: [...addresses] }
+
+  POST /api/addresses
+    → Create new address for user
+    → Body: { name, phone, address_line, city, state, pincode, is_default }
+    → If is_default=true, set all other addresses is_default=false first
+    → Validate: all required fields
+
+  PUT  /api/addresses/:id
+    → Update existing address
+    → Only owner can update their address (check user_id)
+
+  DELETE /api/addresses/:id
+    → Delete address
+    → Only owner can delete
+
+  PATCH /api/addresses/:id/default
+    → Set address as default
+    → Set all others to is_default=false, this one to true
+
+BUSINESS LOGIC RULES:
+  - Delivery charge: FREE if order total >= 499, else 50 INR
+  - Tax: 5% GST on subtotal
+  - Total = subtotal + delivery_charge + tax
+  - Cart is linked to user account (not guest)
+  - If same product + same variant already in cart, increment quantity
+  - Maximum quantity per item: 10
+  - Stock check on add to cart and at checkout
+
+ERROR HANDLING:
+  - 400: Validation errors
+  - 401: Unauthorized (no/invalid token)
+  - 403: Forbidden (wrong owner)
+  - 404: Not found
+  - 409: Conflict (e.g., out of stock)
+  - 500: Server error
+
+SAMPLE PRODUCT DATA FORMAT (for seeding):
+  {
+    name: "Kaju Katli",
+    slug: "kaju-katli",
+    description: "Premium cashew fudge made with finest quality kaju...",
+    category_id: <kaju-sweets-id>,
+    brand_id: <govind-sweets-id>,
+    main_image: "https://placehold.co/400x400?text=Kaju+Katli",
+    is_featured: true,
+    is_trending: false,
+    is_new_arrival: true,
+    status: 1,
+    variants: [
+      { sku: "KK-250", price: 350, sale_price: 299, stock: 50, size_id: "250g",
+        images: ["https://placehold.co/400x400?text=KK-250g"] },
+      { sku: "KK-500", price: 650, sale_price: 579, stock: 30, size_id: "500g",
+        images: ["https://placehold.co/400x400?text=KK-500g"] },
+      { sku: "KK-1KG", price: 1200, sale_price: 1099, stock: 20, size_id: "1kg",
+        images: ["https://placehold.co/400x400?text=KK-1kg"] }
+    ]
+  }
+
+
+================================================================================
+BACKEND PROMPT 3: Checkout, Order & Middleware Finalization
+================================================================================
+
+Complete the Govind Sweets backend by implementing checkout/order placement
+and all production-ready middleware. This is the final backend prompt.
+
+ORDER / CHECKOUT ENDPOINTS (routes/order.routes.js) — All require JWT auth:
+
+  POST /api/orders/checkout-summary
+    → Calculate final order summary before placing order
+    → Body: { address_id }
+    → Fetch user's cart, validate items still in stock
+    → Apply delivery charge logic (free if >= 499)
+    → Return: {
+        items: [...],
+        subtotal: Number,
+        delivery_charge: Number,
+        tax: Number,
+        total: Number,
+        address: { full address object }
+      }
+
+  POST /api/orders/place
+    → Place the order (COD only)
+    → Body: { address_id, payment_method: "COD" }
+    → Steps:
+        1. Fetch cart
+        2. Validate all items still in stock
+        3. Deduct stock from each product variant
+        4. Create Order document in MongoDB
+        5. Clear the cart
+        6. Return order confirmation with order_id
+    → Return: {
+        success: true,
+        message: "Order placed successfully",
+        data: { order_id, order_status: "pending", total, items: [...] }
+      }
+
+  GET /api/orders/:id
+    → Get single order details (for order confirmation page after checkout)
+    → Auth required, user can only see their own order
+    → Populate: product details
+    → Return full order object
+
+PROFILE ENDPOINT (needed for address page header display):
+
+  GET /api/customer/profile
+    → Auth required
+    → Return logged-in user info (name, email, phone, city, state)
+    → Exclude password field
+
+  PUT /api/customer/profile
+    → Auth required
+    → Update name, phone, gender, occupation, pincode, city, state
+    → Do not allow email change
+
+MIDDLEWARE FINALIZATION (middleware/):
+
+  auth.middleware.js:
+    - Extract Bearer token from Authorization header
+    - Verify with JWT_SECRET
+    - Attach user object to req.user
+    - Return 401 if token missing or invalid
+    - Return 403 if user is inactive
+
+  error.middleware.js:
+    - Global error handler (last middleware in server.js)
+    - Handle Mongoose validation errors (400)
+    - Handle duplicate key errors (409)
+    - Handle JWT errors (401)
+    - Handle cast errors (404)
+    - Log all 500 errors to console
+
+  upload.middleware.js (multer):
+    - Store uploaded files in backend/uploads/
+    - Accept: image/jpeg, image/png, image/webp only
+    - Max file size: 5MB
+    - Generate unique filename: Date.now() + random + extension
+
+SERVER.JS FINAL CONFIGURATION:
+  - Load dotenv
+  - Connect MongoDB (config/db.js)
+  - JSON + URL-encoded body parsing
+  - Static file serving for /uploads
+  - CORS: allow origin http://localhost:3000, methods: GET,POST,PUT,DELETE,PATCH
+  - Morgan logging in development
+  - Mount all routes under /api
+  - Global error handler (last)
+  - Listen on PORT (default 5000)
+  - Log: "🚀 Govind Sweets API running on http://localhost:5000"
+
+PACKAGE.JSON SCRIPTS:
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node config/seed.js"
+  }
+
+ENV FILE (.env):
+  MONGODB_URL=mongodb+srv://lokendrasinghchandrawat677_db_user:RAe9dDmnqJ63YFru@cluster0.foz8q1c.mongodb.net/govind-sweets
+  JWT_SECRET=govindsweets_jwt_secret_2024
+  PORT=5000
+  NODE_ENV=development
+
+API SUMMARY (all endpoints the React frontend will call):
+  POST   /api/customer/register       → Registration page
+  POST   /api/login                   → Login page
+  POST   /api/logout                  → Navbar logout button
+  GET    /api/sliders                 → Homepage (if added)
+  GET    /api/categories              → Product listing filter
+  GET    /api/brands                  → Product listing filter
+  GET    /api/products                → Product listing page
+  GET    /api/products/:id            → Product detail page
+  GET    /api/cart                    → Cart page
+  POST   /api/cart/add                → Product detail (add to cart)
+  PUT    /api/cart/update/:itemId     → Cart page (update qty)
+  DELETE /api/cart/remove/:itemId     → Cart page (remove item)
+  DELETE /api/cart/clear              → Cart page (clear all)
+  GET    /api/addresses               → Address page / checkout
+  POST   /api/addresses               → Address page (add new)
+  PUT    /api/addresses/:id           → Address page (edit)
+  DELETE /api/addresses/:id           → Address page (delete)
+  PATCH  /api/addresses/:id/default   → Address page (set default)
+  POST   /api/orders/checkout-summary → Checkout page
+  POST   /api/orders/place            → Checkout page (place order)
+  GET    /api/orders/:id              → Order confirmation page
+  GET    /api/customer/profile        → Address page header
+
+
+================================================================================
+FRONTEND PROMPT 1: React App Setup, Routing & Auth Pages
+================================================================================
+
+Build the React.js frontend for "Govind Sweets" ecommerce website using Vite.
+The app has ONLY these 7 pages/routes — no other pages should be added.
+
+TECH STACK:
+  - React 18 + Vite
+  - React Router DOM v6 (for routing)
+  - Redux Toolkit + React-Redux (for global state)
+  - Axios (for API calls to http://localhost:5000)
+  - React Hook Form (for form handling)
+  - React Toastify (for toast notifications)
+  - Plain CSS with CSS Modules (NO Tailwind, NO Bootstrap)
+  - Google Fonts: Poppins (headings) + Inter (body text)
+
+ROUTES (App.jsx):
+  /products          → ProductsPage     (public)
+  /products/:id      → ProductDetailPage (public)
+  /cart              → CartPage          (protected — must be logged in)
+  /checkout          → CheckoutPage      (protected)
+  /login             → LoginPage         (guest only — redirect if logged in)
+  /register          → RegisterPage      (guest only — redirect if logged in)
+  /addresses         → AddressPage       (protected)
+  /order-success/:id → OrderSuccessPage  (protected)
+  *                  → redirect to /products
+
+PROTECTED ROUTE LOGIC:
+  - <ProtectedRoute> component: if no token in localStorage → redirect to /login
+  - <GuestRoute> component: if token exists → redirect to /products
+
+GLOBAL DESIGN SYSTEM (src/styles/global.css):
+  Color Palette (Indian sweets theme — warm and premium):
+    --color-primary: #C8421B       (deep saffron-orange)
+    --color-primary-dark: #A33514  (darker hover)
+    --color-primary-light: #F5E6D3 (light peach background)
+    --color-secondary: #2D4A22     (deep forest green — Indian flag inspired)
+    --color-secondary-light: #E8F5E9
+    --color-gold: #D4AC0D          (gold accent)
+    --color-text: #1A1A1A          (near black)
+    --color-text-muted: #666666
+    --color-border: #E0D5CC
+    --color-bg: #FFFDF9            (warm white)
+    --color-bg-card: #FFFFFF
+    --color-error: #D32F2F
+    --color-success: #388E3C
+
+  Typography:
+    --font-heading: 'Poppins', sans-serif
+    --font-body: 'Inter', sans-serif
+    --font-size-xs: 12px
+    --font-size-sm: 14px
+    --font-size-base: 16px
+    --font-size-lg: 18px
+    --font-size-xl: 24px
+    --font-size-2xl: 32px
+    --font-size-3xl: 48px
+
+  Spacing: 4px base unit (--space-1: 4px through --space-16: 64px)
+  Border radius: --radius-sm: 4px, --radius-md: 8px, --radius-lg: 16px, --radius-full: 50%
+  Shadows: --shadow-sm, --shadow-md, --shadow-lg
+
+REDUX STORE (src/redux/store.js):
+  Slices needed:
+  1. authSlice (src/redux/slices/authSlice.js):
+     state: { user: null, token: null, isLoading: false, error: null }
+     actions: setCredentials, logout, setLoading, setError
+     On login: save token + user to localStorage AND redux state
+     On logout: clear localStorage AND redux state
+
+  2. cartSlice (src/redux/slices/cartSlice.js):
+     state: { items: [], subtotal: 0, delivery_charge: 0, tax: 0, total: 0, isLoading: false }
+     actions: setCart, clearCart, setLoading
+     Cart data always fetched from backend (no local-only cart)
+
+  3. uiSlice (src/redux/slices/uiSlice.js):
+     state: { isCartSidebarOpen: false }
+     actions: openCartSidebar, closeCartSidebar
+
+AXIOS INSTANCE (src/api/axios.js):
+  - baseURL: http://localhost:5000/api
+  - Request interceptor: attach Authorization: Bearer <token> from localStorage
+  - Response interceptor: if 401 → dispatch logout, redirect to /login
+  - All API calls go through this instance
+
+API SERVICE FILES (src/services/):
+  authService.js  → register, login, logout
+  productService.js → getProducts, getProductById, getCategories, getBrands
+  cartService.js  → getCart, addToCart, updateCartItem, removeCartItem, clearCart
+  addressService.js → getAddresses, addAddress, updateAddress, deleteAddress, setDefault
+  orderService.js → getCheckoutSummary, placeOrder, getOrder
+
+LAYOUT COMPONENTS:
+  Navbar (src/components/Navbar/):
+    - Logo: "Govind Sweets" with a small mithai icon (🍬)
+    - Navigation: Products link
+    - Cart icon with item count badge (from Redux cartSlice)
+    - If logged in: show user name + Logout button
+    - If not logged in: Login + Register buttons
+    - Responsive: hamburger menu on mobile
+    - Sticky top, z-index high, subtle bottom border
+    - Background: white with slight drop shadow
+
+  Footer (src/components/Footer/):
+    - Brand name + tagline: "Pure Sweets, Pure Love"
+    - Quick links: Products, Cart
+    - Contact: Phone, Email, Address (Govind Sweets store info)
+    - Copyright © 2024 Govind Sweets
+    - Background: --color-secondary, text white
+
+LOGIN PAGE (/login):
+  UI Design:
+    - Centered card layout (max-width 400px)
+    - Logo at top
+    - Heading: "Welcome Back"
+    - Email + Password fields with icons
+    - Show/hide password toggle
+    - "Forgot Password?" link (no page, just alert for now)
+    - Login button (primary, full width)
+    - Link to Register: "Don't have an account? Register"
+    - Subtle background pattern or image
+
+  Form Validation (React Hook Form):
+    - Email: required, valid email format
+    - Password: required, minimum 6 characters
+
+  API call: POST /api/login
+    On success: store token + user in Redux + localStorage, redirect to /products
+    On error: show error toast
+
+REGISTRATION PAGE (/register):
+  UI Design:
+    - Same centered card layout
+    - Heading: "Create Account"
+    - Fields (2 columns on desktop):
+        Full Name, Email, Phone, Gender (select)
+        Occupation, Pincode, City, State, Password, Confirm Password
+    - Register button (primary, full width)
+    - Link to Login: "Already have an account? Login"
+
+  Form Validation:
+    - Name: required, min 2 chars
+    - Email: required, valid format
+    - Phone: required, 10 digits
+    - Password: required, min 6 chars
+    - Confirm Password: must match password
+    - Pincode: 6 digits
+    - Gender: required
+
+  API call: POST /api/customer/register
+    On success: redirect to /login with success toast
+    On error: show field-level errors from API response
+
+FOLDER STRUCTURE (frontend/src/):
+  ├── api/
+  │   └── axios.js
+  ├── components/
+  │   ├── Navbar/
+  │   │   ├── Navbar.jsx
+  │   │   └── Navbar.module.css
+  │   ├── Footer/
+  │   │   ├── Footer.jsx
+  │   │   └── Footer.module.css
+  │   ├── ProductCard/
+  │   │   ├── ProductCard.jsx
+  │   │   └── ProductCard.module.css
+  │   ├── ProtectedRoute.jsx
+  │   └── GuestRoute.jsx
+  ├── pages/
+  │   ├── LoginPage/
+  │   ├── RegisterPage/
+  │   ├── ProductsPage/
+  │   ├── ProductDetailPage/
+  │   ├── CartPage/
+  │   ├── CheckoutPage/
+  │   ├── AddressPage/
+  │   └── OrderSuccessPage/
+  ├── redux/
+  │   ├── store.js
+  │   └── slices/
+  │       ├── authSlice.js
+  │       ├── cartSlice.js
+  │       └── uiSlice.js
+  ├── services/
+  │   ├── authService.js
+  │   ├── productService.js
+  │   ├── cartService.js
+  │   ├── addressService.js
+  │   └── orderService.js
+  ├── styles/
+  │   └── global.css
+  ├── App.jsx
+  └── main.jsx
+
+
+================================================================================
+FRONTEND PROMPT 2: Product Pages & Cart Page
+================================================================================
+
+Build the core shopping pages for Govind Sweets: Product Listing, Product
+Detail, and Cart pages. These are the heart of the ecommerce experience.
+Use the Redux store and API services defined in Prompt 1.
+
+PRODUCT LISTING PAGE (/products):
+
+  Layout:
+    - Left sidebar (25% width, collapsible on mobile): Filters
+    - Right main area (75%): Product grid + controls
+
+  Sidebar Filters:
+    - Search box (debounced 400ms — useDebounce hook)
+    - Categories accordion (fetch from GET /api/categories)
+      → Clicking a category filters products
+    - Brands accordion (fetch from GET /api/brands)
+      → Checkbox per brand, multiple select
+    - Price Range slider (min: 0, max: 2000, INR)
+    - Sort dropdown: Newest, Price: Low to High, Price: High to Low
+    - "Clear All Filters" button
+    - Active filter chips shown above grid
+
+  Product Grid:
+    - 3 columns desktop, 2 columns tablet, 1 column mobile
+    - Each ProductCard:
+        → Main image (aspect ratio 1:1, object-fit cover)
+        → Category name (small, muted)
+        → Product name (bold, 2 line clamp)
+        → Price display:
+            - If sale_price < price: show sale_price in red + price strikethrough
+            - Discount % badge (top-right corner of image): "15% OFF"
+        → Weight options (variant buttons: 250g, 500g, 1kg)
+            → Clicking selects that variant, updates price shown
+        → "Add to Cart" button (primary)
+            → If not logged in: redirect to /login with toast message
+            → If logged in: call POST /api/cart/add, show success toast
+        → Out of stock badge if all variants have stock=0
+
+  Pagination:
+    - Previous / Page numbers / Next buttons
+    - Show "Showing X-Y of Z products"
+    - Default: 12 products per page
+
+  Loading State:
+    - Show skeleton cards (6 placeholder cards while loading)
+    - Skeleton: gray animated shimmer effect (CSS animation)
+
+  Empty State:
+    - Illustration/emoji + message: "No sweets found 🍬"
+    - "Clear filters" button
+
+PRODUCT DETAIL PAGE (/products/:id):
+
+  Layout (2 column on desktop, stacked on mobile):
+
+  Left Column — Image Gallery:
+    - Main image (large, square)
+    - Thumbnail row below main image (click to switch main image)
+    - If only 1 image, no thumbnails
+    - Image zoom on hover (CSS transform scale)
+
+  Right Column — Product Info:
+    - Category badge (pill shape)
+    - Product name (h1, font-size 28px)
+    - Rating display: show 4 gold stars as placeholder (★★★★☆)
+    - Price section:
+        - Selected variant sale_price (large, primary color)
+        - Original price (strikethrough, muted)
+        - Discount badge "Save ₹X"
+    - Variant Selector:
+        - Label: "Select Weight"
+        - Buttons for each variant (250g, 500g, 1kg)
+        - Active variant: primary color border + background
+        - Show stock count for selected variant: "X items left"
+    - Quantity Selector:
+        - Minus (-) button, quantity input, Plus (+) button
+        - Min: 1, Max: 10 or available stock
+    - Add to Cart button:
+        - Large, full width, primary color
+        - Icon: 🛒
+        - Loading spinner while API call in progress
+        - If not logged in → redirect to /login
+    - Product Description:
+        - Collapsible accordion: "Description" tab
+        - Render HTML description text
+    - Delivery Info box:
+        - 🚚 Free delivery on orders above ₹499
+        - 📦 Estimated delivery: 3-5 business days
+        - ✅ Fresh & handmade daily
+    - Breadcrumb: Home > Products > {Category} > {Product Name}
+
+  Related Products:
+    - Horizontal scrollable row of 4 ProductCards
+    - Fetch from GET /api/products?category_id={current}&limit=4
+    - Same category as current product
+
+CART PAGE (/cart):
+
+  Layout:
+    Two columns on desktop (cart items left, order summary right)
+
+  Cart Items List:
+    Each item row:
+      - Product image (80x80px, rounded)
+      - Product name + variant size (e.g., "Kaju Katli — 500g")
+      - Unit price
+      - Quantity controls: (−) input (+)
+        → On change: call PUT /api/cart/update/:itemId (debounced 600ms)
+        → Min: 1
+      - Remove button (🗑️ icon, text: "Remove")
+        → Call DELETE /api/cart/remove/:itemId
+        → Show confirmation (inline text: "Are you sure?" with Yes/No)
+      - Item subtotal (qty × price)
+
+  Order Summary Box (sticky on desktop):
+    - "Order Summary" heading
+    - Subtotal: ₹XXX
+    - Delivery Charge: ₹50 (or FREE if >= ₹499) — shown in green if free
+    - GST (5%): ₹XX
+    - Divider line
+    - Total: ₹XXX (bold, large)
+    - Green badge: "You save ₹XX on this order" (if any sale prices)
+    - "Proceed to Checkout" button (full width, primary, large)
+      → If cart empty: button disabled
+    - "Continue Shopping" link → /products
+
+  Empty Cart State:
+    - Centered: Illustration (🛒 emoji large) + "Your cart is empty"
+    - "Browse Products" button → /products
+
+  Loading State:
+    - Skeleton for each cart item
+
+CUSTOM HOOKS needed for these pages:
+
+  useDebounce(value, delay):
+    - Returns debounced value
+    - Used for search input in product listing
+
+  useProducts(filters):
+    - Takes filter object {page, limit, search, category_id, brand_id, sort}
+    - Calls productService.getProducts(filters)
+    - Returns {products, total, pages, isLoading, error}
+    - Refetches on filter change
+
+  useCart():
+    - Returns cart state from Redux
+    - Exposes: addItem(product_id, variant_index, quantity)
+                updateItem(itemId, quantity)
+                removeItem(itemId)
+                clearAll()
+    - Each method calls API then dispatches setCart to Redux
+
+CSS DESIGN RULES for these pages:
+  - ProductCard hover: translateY(-4px) + deeper shadow (smooth 0.2s transition)
+  - Variant buttons: border-radius full pill shape
+  - Active variant: background primary color, text white
+  - Cart item row: bottom border separator, padding 16px vertical
+  - Order Summary box: sticky top 80px, border, border-radius 12px, padding 24px
+  - All prices in Indian Rupee format: ₹1,299
+  - Use toLocaleString('en-IN') for formatting
+
+
+================================================================================
+FRONTEND PROMPT 3: Checkout, Address & Order Confirmation Pages
+================================================================================
+
+Build the final pages: Checkout flow, Address Management, and Order Success.
+These complete the full purchase journey for Govind Sweets customers.
+
+CHECKOUT PAGE (/checkout) — Multi-step form:
+
+  STEP 1 — Select Delivery Address:
+    - "Select Delivery Address" heading
+    - List of saved addresses as cards (fetch GET /api/addresses)
+    - Each card shows: name, phone, full address, city, state, pincode
+    - Radio button or click-to-select each card
+    - Selected card: highlighted border (primary color)
+    - "+ Add New Address" button → opens inline form (not redirect)
+    - Inline add-address form (same as Address Page form below)
+    - "Continue" button → validates address selected, goes to Step 2
+
+  STEP 2 — Order Review:
+    - Fetch checkout summary: POST /api/orders/checkout-summary { address_id }
+    - Show: items list (image, name, variant, qty, price)
+    - Show: subtotal, delivery charge, GST, TOTAL
+    - Show selected address summary
+    - Payment Method section:
+        - Only "Cash on Delivery" option (radio, pre-selected)
+        - Small info badge: "Pay at your doorstep"
+    - "Place Order" button (large, primary)
+      → Call POST /api/orders/place { address_id, payment_method: "COD" }
+      → Show loading spinner on button while processing
+      → On success: clear cart in Redux, redirect to /order-success/:order_id
+      → On error: show error toast
+
+  STEP INDICATOR at top:
+    - Visual steps: [1] Address → [2] Review & Pay
+    - Active step highlighted in primary color
+    - Connecting line between steps
+
+  Layout: 2 column on desktop
+    - Left (60%): Step content
+    - Right (40%): Sticky mini order summary box (always visible)
+      → Shows: {X} items, estimated total, delivery info
+
+ADDRESS PAGE (/addresses) — Standalone page:
+
+  Header: "My Addresses" + "Add New Address" button (top right)
+
+  Address Cards Grid (2 columns desktop, 1 column mobile):
+    Each card:
+      - Default badge (green) if is_default
+      - Name + Phone
+      - Full address (address_line, city, state, pincode)
+      - Actions row: [Set as Default] [Edit] [Delete]
+
+  Add/Edit Address Modal or Inline Form:
+    Fields:
+      - Full Name (required)
+      - Phone Number (required, 10 digits)
+      - Address Line / Street (required, textarea)
+      - City (required)
+      - State (required, dropdown of Indian states:
+          Andhra Pradesh, Arunachal Pradesh, Assam, Bihar, Chhattisgarh,
+          Goa, Gujarat, Haryana, Himachal Pradesh, Jharkhand, Karnataka,
+          Kerala, Madhya Pradesh, Maharashtra, Manipur, Meghalaya, Mizoram,
+          Nagaland, Odisha, Punjab, Rajasthan, Sikkim, Tamil Nadu, Telangana,
+          Tripura, Uttar Pradesh, Uttarakhand, West Bengal)
+      - Pincode (required, 6 digits)
+      - Set as Default (checkbox)
+    Buttons: Save / Cancel
+
+  Delete Confirmation: Inline text "Delete this address? Yes / No"
+
+  API calls:
+    GET    /api/addresses             → Load all addresses
+    POST   /api/addresses             → Add new
+    PUT    /api/addresses/:id         → Edit existing
+    DELETE /api/addresses/:id         → Delete
+    PATCH  /api/addresses/:id/default → Set default
+
+ORDER SUCCESS PAGE (/order-success/:id):
+
+  Layout: Centered, max-width 600px
+
+  Content:
+    - Large animated checkmark ✅ (CSS keyframe animation: scale + fade in)
+    - Heading: "Order Placed Successfully! 🎉"
+    - Subtext: "Thank you for your order. Your sweets are being prepared with love!"
+    - Order ID: "#ORD-{id}" (displayed in box)
+    - Order summary table:
+        → Items ordered with qty and price
+        → Total amount
+        → Payment method: Cash on Delivery
+        → Delivery address
+    - Estimated delivery: "Your order will be delivered in 3-5 business days"
+    - "Continue Shopping" button → /products
+
+REUSABLE UI COMPONENTS to build for these pages:
+
+  Modal (src/components/Modal/):
+    - Overlay + centered content box
+    - Close on overlay click and Esc key
+    - Smooth fade-in animation
+    - Props: isOpen, onClose, title, children
+
+  StepIndicator (src/components/StepIndicator/):
+    - Steps: [{label, icon}]
+    - currentStep: number
+    - Renders horizontal step bar with connecting line
+    - Completed steps: green checkmark
+    - Active step: primary color
+    - Pending steps: gray
+
+  AddressForm (src/components/AddressForm/):
+    - Reusable form for both AddressPage and Checkout inline add
+    - React Hook Form with Yup validation
+    - Props: onSubmit, initialValues, isLoading
+
+  OrderSummaryBox (src/components/OrderSummaryBox/):
+    - Shows mini cart/order summary
+    - Props: items, subtotal, delivery_charge, tax, total
+    - Used in both CartPage and CheckoutPage
+
+  SkeletonCard (src/components/SkeletonCard/):
+    - Gray shimmer placeholder
+    - Variants: 'product', 'address', 'order-item'
+
+FINAL UX REQUIREMENTS:
+  - Every API action shows a toast (success or error)
+  - All forms show field-level validation errors below each input
+  - All buttons show loading spinner during API calls
+  - Mobile responsive: all pages work perfectly on 375px width
+  - No horizontal scroll on any page
+  - Cart count in Navbar updates in real time after add/remove
+  - After logout: clear cart state, redirect to /login
+  - Protected pages redirect to /login with returnUrl in state,
+    after login redirect back to original page
+
+PERFORMANCE:
+  - React.lazy + Suspense for each page-level component
+  - useCallback for all event handlers in lists
+  - useMemo for cart total calculations
+  - Images: lazy loading with loading="lazy" attribute
+  - Debounce product search (400ms)
+
+FINAL FOLDER STRUCTURE:
+frontend/
+├── public/
+│   └── favicon.ico
+├── src/
+│   ├── api/
+│   │   └── axios.js
+│   ├── components/
+│   │   ├── Navbar/
+│   │   ├── Footer/
+│   │   ├── ProductCard/
+│   │   ├── Modal/
+│   │   ├── StepIndicator/
+│   │   ├── AddressForm/
+│   │   ├── OrderSummaryBox/
+│   │   ├── SkeletonCard/
+│   │   ├── ProtectedRoute.jsx
+│   │   └── GuestRoute.jsx
+│   ├── hooks/
+│   │   ├── useDebounce.js
+│   │   ├── useProducts.js
+│   │   └── useCart.js
+│   ├── pages/
+│   │   ├── LoginPage/
+│   │   │   ├── LoginPage.jsx
+│   │   │   └── LoginPage.module.css
+│   │   ├── RegisterPage/
+│   │   ├── ProductsPage/
+│   │   ├── ProductDetailPage/
+│   │   ├── CartPage/
+│   │   ├── CheckoutPage/
+│   │   ├── AddressPage/
+│   │   └── OrderSuccessPage/
+│   ├── redux/
+│   │   ├── store.js
+│   │   └── slices/
+│   │       ├── authSlice.js
+│   │       ├── cartSlice.js
+│   │       └── uiSlice.js
+│   ├── services/
+│   │   ├── authService.js
+│   │   ├── productService.js
+│   │   ├── cartService.js
+│   │   ├── addressService.js
+│   │   └── orderService.js
+│   ├── utils/
+│   │   └── formatters.js    ← formatPrice, formatDate
+│   ├── styles/
+│   │   └── global.css
+│   ├── App.jsx
+│   └── main.jsx
+├── .env
+│   └── VITE_API_URL=http://localhost:5000/api
+└── package.json

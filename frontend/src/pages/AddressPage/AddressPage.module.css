@@ -1,0 +1,97 @@
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-8); gap: var(--space-4); flex-wrap: wrap; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-5); }
+
+.addrCard {
+  background: white;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  position: relative;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.addrCard:hover { border-color: var(--color-primary); box-shadow: var(--shadow-md); }
+.defaultCard { border-color: var(--color-primary); background: var(--color-primary-light); }
+.defaultBadge {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: var(--color-primary);
+  color: white;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+.addrHead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+.addrHead h4 { font-size: var(--font-size-base); font-weight: 600; }
+.addrHead span { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.addrText { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.5; }
+.addrPincode { font-size: var(--font-size-sm); color: var(--color-text-muted); margin: var(--space-2) 0 var(--space-4); }
+.addrActions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.deleteBtn { background: none; border: none; cursor: pointer; font-size: 16px; padding: 6px 8px; border-radius: var(--radius-md); transition: background 0.15s; }
+.deleteBtn:hover { background: var(--color-error-light); }
+.confirmDelete { display: flex; align-items: center; gap: 6px; }
+.confirmDelete span { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+.addCard {
+  background: none;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  color: var(--color-primary);
+  font-weight: 500;
+  font-family: var(--font-body);
+  transition: border-color 0.15s, background 0.15s;
+  min-height: 180px;
+}
+.addCard:hover { border-color: var(--color-primary); background: var(--color-primary-light); }
+.addIcon { font-size: 36px; font-weight: 300; }
+
+/* Skeleton */
+.skeletonCard { height: 180px; border-radius: var(--radius-lg); }
+
+/* Modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  animation: fadeIn 0.2s;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.2s;
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modalHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-5); }
+.modalHeader h3 { font-size: var(--font-size-xl); font-weight: 600; }
+.closeBtn { width: 32px; height: 32px; border-radius: 50%; background: var(--color-bg); border: 1px solid var(--color-border); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.closeBtn:hover { background: var(--color-error-light); color: var(--color-error); }
+.form { display: flex; flex-direction: column; gap: var(--space-4); }
+.formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.checkboxRow { display: flex; align-items: center; gap: var(--space-2); cursor: pointer; }
+.modalFooter { display: flex; justify-content: flex-end; gap: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+
+@media (max-width: 540px) {
+  .formGrid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .modal { padding: var(--space-4); }
+}

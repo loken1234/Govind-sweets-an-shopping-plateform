@@ -1,0 +1,110 @@
+.footer {
+  background: var(--color-secondary);
+  color: rgba(255,255,255,0.85);
+  padding: var(--space-12) 0 0;
+  margin-top: var(--space-16);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-10);
+}
+
+.brand .logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: 24px;
+}
+.logoText {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: white;
+}
+.tagline {
+  font-size: var(--font-size-base);
+  color: var(--color-gold);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  font-style: italic;
+}
+.desc {
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  color: rgba(255,255,255,0.7);
+  max-width: 300px;
+}
+
+.col {}
+.colTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: white;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-gold);
+  display: inline-block;
+}
+
+.linkList { display: flex; flex-direction: column; gap: var(--space-2); }
+.link {
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color 0.15s;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.link:hover { color: var(--color-gold); padding-left: 4px; }
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.contactList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+}
+.contactList li span { font-size: 16px; flex-shrink: 0; }
+
+.bottom {
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding: var(--space-4) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.bottom p { font-size: var(--font-size-sm); color: rgba(255,255,255,0.6); }
+
+.social { display: flex; gap: var(--space-2); }
+.socialLink {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.socialLink:hover { background: var(--color-gold); }
+
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; gap: var(--space-6); }
+  .bottom { flex-direction: column; text-align: center; }
+  .desc { max-width: 100%; }
+}

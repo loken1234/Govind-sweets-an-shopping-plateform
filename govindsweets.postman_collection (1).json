@@ -1,0 +1,4707 @@
+{
+  "info": {
+    "_postman_id": "cad58562-3682-40b8-86bc-45d812b465b3",
+    "name": "govindsweets",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53072416",
+    "_collection_link": "https://go.postman.co/collection/53072416-cad58562-3682-40b8-86bc-45d812b465b3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Registration",
+      "item": [
+        {
+          "name": "Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Ash Malviya\",\r\n    \"email\": \"ash@gmail.com\",\r\n    \"phone\": \"9876323210\",\r\n    \"gender\": \"male\",\r\n    \"occupation\": \"Engineer\",\r\n    \"pincode\": \"482001\",\r\n    \"city\": \"Jabalpur\",\r\n    \"state\": \"Madhya Pradesh\",\r\n    \"password\": \"123456\",\r\n    \"password_confirmation\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/customer/register",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "customer",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{   \r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"123456\"\r\n}\r\n// {   \r\n//     \"email\": \"kushwahqa@gmail.com\",\r\n//     \"password\": \"123456\"\r\n// }\r\n// {   \r\n//     \"email\": \"sharma1@gmail.com\",\r\n//     \"password\": \"12345678\"\r\n// }\r\n\r\n "
+            },
+            "url": {
+              "raw": "{{url}}/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{url}}/logout",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"rahul@gmail.com\"\r\n}"
+            },
+            "url": {
+              "raw": "{{url}}/forgot-password",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "forgot-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"testing@nectortechno.com\",\r\n  \"token\": \"335|ZdVCnABVlCuzixRQORJZte703afUVMhARyyWbnBj2ba5aaeb\",\r\n  \"password\": \"12345678\",\r\n  \"password_confirmation\": \"12345678\"\r\n}"
+            },
+            "url": {
+              "raw": "{{url}}/reset-password",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "336|AHz9xmapHbmexc3wIZlZqYDy3o6TBOTOyFf5i5Cldd31b4cf",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"current_password\": \"123456\",\r\n  \"new_password\": \"12345678\",\r\n  \"new_password_confirmation\": \"12345678\"\r\n}"
+            },
+            "url": {
+              "raw": "{{url}}/change-password",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "change-password"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Panel",
+      "item": [
+        {
+          "name": "Dashbaord",
+          "item": [
+            {
+              "name": "index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/backend/dashboard",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "dashboard"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Slider",
+          "item": [
+            {
+              "name": "index",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "{{url}}/backend/sliders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "sliders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "title",
+                      "value": "Smart Shopping\nTrusted by Millions",
+                      "type": "text",
+                      "uuid": "2e93dd5d-f214-43ba-ac32-3fabe460d028"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "uuid": "3511eb15-b2f2-4fde-9972-96a7946a29da",
+                      "src": "postman-cloud:///1efcff01-eaa9-4090-bbd7-6b35c1c5aac8"
+                    },
+                    {
+                      "key": "url",
+                      "value": "https://www.meesho.com/",
+                      "type": "text",
+                      "uuid": "9ab7ac2f-4f5d-43f9-93a1-397d9748ff2c"
+                    },
+                    {
+                      "key": "status",
+                      "value": "1",
+                      "type": "text",
+                      "uuid": "8fc3a364-e84d-490c-b6ea-6b137b64b2b4"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/backendsliders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backendsliders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "_method",
+                      "value": "PUT",
+                      "type": "text",
+                      "uuid": "24269fb1-6b66-4af8-8c8b-fe79bb5f9257"
+                    },
+                    {
+                      "key": "title",
+                      "value": "Smart Shopping Trusted by Millions",
+                      "type": "text",
+                      "uuid": "2e93dd5d-f214-43ba-ac32-3fabe460d028"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "uuid": "3511eb15-b2f2-4fde-9972-96a7946a29da",
+                      "src": "postman-cloud:///1efcff01-eaa9-4090-bbd7-6b35c1c5aac8"
+                    },
+                    {
+                      "key": "url",
+                      "value": "https://www.meesho.com/",
+                      "type": "text",
+                      "uuid": "9ab7ac2f-4f5d-43f9-93a1-397d9748ff2c"
+                    },
+                    {
+                      "key": "status",
+                      "value": "1",
+                      "type": "text",
+                      "uuid": "8fc3a364-e84d-490c-b6ea-6b137b64b2b4"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/backend/sliders/5",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "sliders",
+                    "5"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/backend/sliders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "sliders"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Custom Pages",
+          "item": [
+            {
+              "name": "Index",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "{{url}}/backend/custom-pages?per_page=1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "custom-pages"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"About Us\",\r\n  \"slug\": \"about-us\",\r\n  \"content\": \"<p>This is about us page</p>\",\r\n  \"meta_title\": \"About Company\",\r\n  \"meta_description\": \"Learn more about us\",\r\n  \"status\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/backend/custom-pages",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "custom-pages"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"_method\": \"PUT\",\r\n  \"title\": \"About Us\",\r\n  \"slug\": \"about-us\",\r\n  \"content\": \"<p>This is about us page</p>\",\r\n  \"meta_title\": \"About Company\",\r\n  \"meta_description\": \"Learn more about us\",\r\n  \"status\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/backend/custom-pages/4",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "custom-pages",
+                    "4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/backend/custom-pages/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "custom-pages",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Brand",
+          "item": [
+            {
+              "name": "index",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "{{url}}/backend/brands",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "brands"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "Virogya",
+                      "type": "text",
+                      "uuid": "2e93dd5d-f214-43ba-ac32-3fabe460d028"
+                    },
+                    {
+                      "key": "logo",
+                      "type": "file",
+                      "uuid": "3511eb15-b2f2-4fde-9972-96a7946a29da",
+                      "src": "postman-cloud:///1efcff01-eaa9-4090-bbd7-6b35c1c5aac8"
+                    },
+                    {
+                      "key": "slug",
+                      "value": "virogya",
+                      "type": "text",
+                      "uuid": "9e2c7df1-1fd4-4514-915a-c787b2084b78"
+                    },
+                    {
+                      "key": "description",
+                      "value": "virogya",
+                      "type": "text",
+                      "uuid": "226d6d20-c348-49e2-9ad1-5b9966d07fc4"
+                    },
+                    {
+                      "key": "status",
+                      "value": "1",
+                      "type": "text",
+                      "uuid": "8fc3a364-e84d-490c-b6ea-6b137b64b2b4"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/backend/brands",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "brands"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "title",
+                      "value": "Smart Shopping\nTrusted by Millions",
+                      "type": "text",
+                      "uuid": "2e93dd5d-f214-43ba-ac32-3fabe460d028"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "uuid": "3511eb15-b2f2-4fde-9972-96a7946a29da",
+                      "src": "postman-cloud:///1efcff01-eaa9-4090-bbd7-6b35c1c5aac8"
+                    },
+                    {
+                      "key": "url",
+                      "value": "https://www.meesho.com/",
+                      "type": "text",
+                      "uuid": "9ab7ac2f-4f5d-43f9-93a1-397d9748ff2c"
+                    },
+                    {
+                      "key": "status",
+                      "value": "1",
+                      "type": "text",
+                      "uuid": "8fc3a364-e84d-490c-b6ea-6b137b64b2b4"
+                    },
+                    {
+                      "key": "_method",
+                      "value": "PUT",
+                      "type": "text",
+                      "uuid": "24269fb1-6b66-4af8-8c8b-fe79bb5f9257"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/backend/brands/2",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "brands",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/backend/brands/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "brands",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Customer",
+          "item": [
+            {
+              "name": "Index",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{url}}/backend/customers",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "customers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "View",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{url}}/sellers/30",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "sellers",
+                    "30"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"famshoppy_commission\": \"2.5\",\r\n    \"name\": \"TOY SHOP\",\r\n    \"shop_name\": \"Ramesh Fashion Store\",\r\n    \"gst_number\": \"22AAAAA0000A1Z5\",\r\n    \"pan_number\": \"ABCDE1234F\",\r\n    \"business_type\": \"Retailer\",\r\n    \"pickup_address\": \"Warehouse Street\",\r\n    \"city\": \"Delhi\",\r\n    \"state\": \"Delhi\",\r\n    \"pincode\": \"110001\",\r\n    \"bank_name\": \"HDFC Bank\",\r\n    \"account_number\": \"123456789\",\r\n    \"ifsc_code\": \"HDFC0001234\",\r\n    \"account_holder_name\": \"Ramesh Kumar\",\r\n    \"is_verified\": true,\r\n    \"verify_gst\": true,\r\n    \"verify_pan\": true\r\n}"
+                },
+                "url": {
+                  "raw": "{{url}}/backend/customers/{{customer}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "customers",
+                    "{{customer}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Active & Deactive",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"status\": \"active\"\r\n}\r\n"
+                },
+                "url": {
+                  "raw": "{{url}}/backend/customers/{{user_id}}/status",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "customers",
+                    "{{user_id}}",
+                    "status"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Settings",
+          "item": [
+            {
+              "name": "Get Settings",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{url}}/backend/settings",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "settings"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Settings",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer 24|6GW3p5qGNMGrvf2hJ3v6E5qsnDcayQxkIRYsuCm8f3f6b906"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "type": "text",
+                      "key": "site_name",
+                      "value": "My Ecommerce"
+                    },
+                    {
+                      "type": "text",
+                      "key": "site_tagline",
+                      "value": "Best Online Shopping Store"
+                    },
+                    {
+                      "type": "file",
+                      "key": "site_logo",
+                      "src": "/path/logo.png"
+                    },
+                    {
+                      "type": "file",
+                      "key": "favicon",
+                      "src": "/path/favicon.ico"
+                    },
+                    {
+                      "type": "text",
+                      "key": "contact_email",
+                      "value": "admin@example.com"
+                    },
+                    {
+                      "type": "text",
+                      "key": "contact_phone",
+                      "value": "9876543210"
+                    },
+                    {
+                      "type": "text",
+                      "key": "whatsapp_number",
+                      "value": "9876543210"
+                    },
+                    {
+                      "type": "text",
+                      "key": "address",
+                      "value": "Mumbai, India"
+                    },
+                    {
+                      "type": "text",
+                      "key": "facebook_url",
+                      "value": "https://facebook.com/myecommerce"
+                    },
+                    {
+                      "type": "text",
+                      "key": "instagram_url",
+                      "value": "https://instagram.com/myecommerce"
+                    },
+                    {
+                      "type": "text",
+                      "key": "twitter_url",
+                      "value": "https://twitter.com/myecommerce"
+                    },
+                    {
+                      "type": "text",
+                      "key": "youtube_url",
+                      "value": "https://youtube.com/@myecommerce"
+                    },
+                    {
+                      "type": "text",
+                      "key": "linkedin_url",
+                      "value": "https://linkedin.com/company/myecommerce"
+                    },
+                    {
+                      "type": "text",
+                      "key": "currency",
+                      "value": "INR"
+                    },
+                    {
+                      "type": "text",
+                      "key": "currency_symbol",
+                      "value": "₹"
+                    },
+                    {
+                      "type": "text",
+                      "key": "tax_percentage",
+                      "value": "18"
+                    },
+                    {
+                      "type": "text",
+                      "key": "delivery_charge",
+                      "value": "50"
+                    },
+                    {
+                      "type": "text",
+                      "key": "free_shipping_limit",
+                      "value": "999"
+                    },
+                    {
+                      "type": "text",
+                      "key": "meta_title",
+                      "value": "My Ecommerce Store"
+                    },
+                    {
+                      "type": "text",
+                      "key": "meta_description",
+                      "value": "Best ecommerce platform in India"
+                    },
+                    {
+                      "type": "text",
+                      "key": "meta_keywords",
+                      "value": "ecommerce,shopping,online store"
+                    },
+                    {
+                      "type": "text",
+                      "key": "privacy_policy",
+                      "value": "Your privacy policy content here"
+                    },
+                    {
+                      "type": "text",
+                      "key": "terms_conditions",
+                      "value": "Terms and conditions content here"
+                    },
+                    {
+                      "type": "text",
+                      "key": "refund_policy",
+                      "value": "Refund policy content here"
+                    },
+                    {
+                      "type": "text",
+                      "key": "maintenance_mode",
+                      "value": "0"
+                    },
+                    {
+                      "type": "text",
+                      "key": "maintenance_message",
+                      "value": "Website under maintenance"
+                    },
+                    {
+                      "key": "return_days",
+                      "value": "7",
+                      "type": "text",
+                      "uuid": "bc806cf6-e143-4374-b64b-eb89d00ecda9"
+                    },
+                    {
+                      "type": "text",
+                      "key": "_method",
+                      "value": "PUT"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/backend/settings",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "settings"
+                  ]
+                },
+                "description": "Generated from cURL: curl --location 'http://127.0.0.1:8000/api/settings' \\\r\n--header 'Accept: application/json' \\\r\n--header 'Authorization: Bearer 24|6GW3p5qGNMGrvf2hJ3v6E5qsnDcayQxkIRYsuCm8f3f6b906' \\\r\n--form 'site_name=My Ecommerce' \\\r\n--form 'site_tagline=Best Online Shopping Store' \\\r\n--form 'site_logo=@\"/path/logo.png\"' \\\r\n--form 'favicon=@\"/path/favicon.ico\"' \\\r\n\r\n--form 'contact_email=admin@example.com' \\\r\n--form 'contact_phone=9876543210' \\\r\n--form 'whatsapp_number=9876543210' \\\r\n--form 'address=Mumbai, India' \\\r\n\r\n--form 'facebook_url=https://facebook.com/myecommerce' \\\r\n--form 'instagram_url=https://instagram.com/myecommerce' \\\r\n--form 'twitter_url=https://twitter.com/myecommerce' \\\r\n--form 'youtube_url=https://youtube.com/@myecommerce' \\\r\n--form 'linkedin_url=https://linkedin.com/company/myecommerce' \\\r\n\r\n--form 'currency=INR' \\\r\n--form 'currency_symbol=₹' \\\r\n--form 'tax_percentage=18' \\\r\n--form 'delivery_charge=50' \\\r\n--form 'free_shipping_limit=999' \\\r\n\r\n--form 'meta_title=My Ecommerce Store' \\\r\n--form 'meta_description=Best ecommerce platform in India' \\\r\n--form 'meta_keywords=ecommerce,shopping,online store' \\\r\n\r\n--form 'privacy_policy=Your privacy policy content here' \\\r\n--form 'terms_conditions=Terms and conditions content here' \\\r\n--form 'refund_policy=Refund policy content here' \\\r\n\r\n--form 'maintenance_mode=0' \\\r\n--form 'maintenance_message=Website under maintenance' \\\r\n\r\n--form '_method=PUT'"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Products",
+          "item": [
+            {
+              "name": "Manage",
+              "item": [
+                {
+                  "name": "List",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{url}}/backend/products?per_page=1",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "backend",
+                        "products"
+                      ],
+                      "query": [
+                        {
+                          "key": "search",
+                          "value": "Dummy",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "1",
+                          "disabled": true
+                        },
+                        {
+                          "key": "per_page",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Details",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{url}}/backend/products/{{productId}}",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "backend",
+                        "products",
+                        "{{productId}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Store Product",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "name",
+                          "value": "Apple iPhone 16",
+                          "type": "text"
+                        },
+                        {
+                          "key": "hsn",
+                          "value": "8517",
+                          "type": "text"
+                        },
+                        {
+                          "key": "category_id",
+                          "value": "52",
+                          "type": "text"
+                        },
+                        {
+                          "key": "brand_id",
+                          "value": "30",
+                          "type": "text"
+                        },
+                        {
+                          "key": "gst_id",
+                          "value": "13",
+                          "type": "text"
+                        },
+                        {
+                          "key": "description",
+                          "value": "Latest iPhone",
+                          "type": "text"
+                        },
+                        {
+                          "key": "min_order_qty",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "status",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "approval_status",
+                          "value": "approved",
+                          "type": "text"
+                        },
+                        {
+                          "key": "is_draft",
+                          "value": "0",
+                          "type": "text"
+                        },
+                        {
+                          "key": "meta_title",
+                          "value": "Apple iPhone",
+                          "type": "text"
+                        },
+                        {
+                          "key": "meta_description",
+                          "value": "Latest Apple iPhone",
+                          "type": "text"
+                        },
+                        {
+                          "key": "meta_keywords",
+                          "value": "iphone,mobile",
+                          "type": "text"
+                        },
+                        {
+                          "key": "is_featured",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "is_trending",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "is_new_arrival",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "is_return",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "main_image",
+                          "type": "file",
+                          "src": "postman-cloud:///1f1580a7-6ab2-4180-92c8-0747defc3c52"
+                        },
+                        {
+                          "key": "attributes[0][attribute_id]",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "attributes[0][attribute_option_id]",
+                          "value": "2",
+                          "type": "text"
+                        },
+                        {
+                          "key": "attributes[1][attribute_id]",
+                          "value": "2",
+                          "type": "text"
+                        },
+                        {
+                          "key": "attributes[1][attribute_option_id]",
+                          "value": "5",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][size_id]",
+                          "value": "83",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][sku]",
+                          "value": "IPH128",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][price]",
+                          "value": "80000",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][sale_price]",
+                          "value": "78000",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][stock]",
+                          "value": "20",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][weight]",
+                          "value": "0.5",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][length]",
+                          "value": "20",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][breadth]",
+                          "value": "10",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][height]",
+                          "value": "5",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][status]",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][images][0]",
+                          "type": "file",
+                          "src": "postman-cloud:///1f1580a7-6ab2-4180-92c8-0747defc3c52"
+                        },
+                        {
+                          "key": "variants[0][images][1]",
+                          "type": "file",
+                          "src": "postman-cloud:///1f1580a7-6ab2-4180-92c8-0747defc3c52"
+                        },
+                        {
+                          "key": "variants[1][size_id]",
+                          "value": "84",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[1][sku]",
+                          "value": "IPH256",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[1][price]",
+                          "value": "90000",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[1][sale_price]",
+                          "value": "88000",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[1][stock]",
+                          "value": "10",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[1][images][0]",
+                          "type": "file",
+                          "src": "postman-cloud:///1f1580a7-6ab2-4180-92c8-0747defc3c52"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{url}}/backend/products?per_page=10",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "backend",
+                        "products"
+                      ],
+                      "query": [
+                        {
+                          "key": "per_page",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Update Product",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "X-HTTP-Method-Override",
+                        "value": "PUT"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "name",
+                          "value": "Apple iPhone 16 Pro",
+                          "type": "text"
+                        },
+                        {
+                          "key": "category_id",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "brand_id",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "gst_id",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "hsn",
+                          "value": "8517",
+                          "type": "text"
+                        },
+                        {
+                          "key": "main_image",
+                          "type": "file",
+                          "value": ""
+                        },
+                        {
+                          "key": "variants[0][id]",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][size_id]",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][sku]",
+                          "value": "IPH128",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][price]",
+                          "value": "82000",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][sale_price]",
+                          "value": "80000",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][stock]",
+                          "value": "15",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][existing_images][0]",
+                          "value": "5",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][existing_images][1]",
+                          "value": "6",
+                          "type": "text"
+                        },
+                        {
+                          "key": "variants[0][images][0]",
+                          "type": "file",
+                          "value": ""
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{url}}/products/{{product_id}}",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "products",
+                        "{{product_id}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Set As",
+              "item": [
+                {
+                  "name": "Featured",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n \"product_ids\":[15],\r\n  \"is_featured\": true\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{url}}/backend/products-featured",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "backend",
+                        "products-featured"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Trending",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n \"product_ids\":[15],\r\n  \"is_trending\": true\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{url}}/backend/products-trending",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "backend",
+                        "products-trending"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "New Arrival",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n \"product_ids\":[35,36,37],\r\n  \"is_new_arrival\": true\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{url}}/backend/products-new-arrival",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "backend",
+                        "products-new-arrival"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Review",
+              "item": [
+                {
+                  "name": "index",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{url}}/backend/reviews?product_id=1",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "backend",
+                        "reviews"
+                      ],
+                      "query": [
+                        {
+                          "key": "product_id",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Delete",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{url}}/backend/reviews/{{reviewID}}",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "backend",
+                        "reviews",
+                        "{{reviewID}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Show",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{url}}/backend/reviews/{{reviewID}}",
+                      "host": [
+                        "{{url}}"
+                      ],
+                      "path": [
+                        "backend",
+                        "reviews",
+                        "{{reviewID}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Orders",
+          "item": [
+            {
+              "name": "Index",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/backend/orders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "orders"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Show Order",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/backend/orders/{{orderId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Status",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"order_status\": \"shipped\"\n}"
+                },
+                "url": {
+                  "raw": "{{url}}/backend/orders/5/status",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "orders",
+                    "5",
+                    "status"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "download-shipping-label",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/backend/orders/{{id}}/download-label",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "orders",
+                    "{{id}}",
+                    "download-label"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Shiprocket",
+          "item": [
+            {
+              "name": "Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/backend/orders/{{id}}/create-shipment",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "orders",
+                    "{{id}}",
+                    "create-shipment"
+                  ],
+                  "query": [
+                    {
+                      "key": "end_date",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "download-label",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/backend/orders/{{id}}/download-label",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "orders",
+                    "{{id}}",
+                    "download-label"
+                  ],
+                  "query": [
+                    {
+                      "key": "end_date",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "schedule-pickup",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/backend/orders/{{id}}/schedule-pickup",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "orders",
+                    "{{id}}",
+                    "schedule-pickup"
+                  ],
+                  "query": [
+                    {
+                      "key": "end_date",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "check-status",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/backend/orders/{{id}}/check-status",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "orders",
+                    "{{id}}",
+                    "check-status"
+                  ],
+                  "query": [
+                    {
+                      "key": "end_date",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Category",
+          "item": [
+            {
+              "name": "Index",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{url}}/backend/categories",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "categories"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "100",
+                      "disabled": true
+                    },
+                    {
+                      "key": "type",
+                      "value": "child_category",
+                      "description": "main_category,sub_category,child_category",
+                      "disabled": true
+                    },
+                    {
+                      "key": "parent_id",
+                      "value": "283",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Store",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "virogya",
+                      "type": "text",
+                      "uuid": "18ccc39a-9ba2-4b68-b090-e9bd853db1a0"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "uuid": "32f30e5f-45cd-40e9-8528-f75597d2111c",
+                      "src": "postman-cloud:///1f128db8-dc2a-4a90-acd7-46072e6768a9"
+                    },
+                    {
+                      "key": "parent_id",
+                      "value": "",
+                      "type": "text",
+                      "uuid": "db81c637-ec56-4e1f-8f75-84fc26d4e0a7"
+                    },
+                    {
+                      "key": "status",
+                      "value": "1",
+                      "type": "text",
+                      "uuid": "8cfba270-b696-4d75-b1d1-ad0c75fc0b1f"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/backend/categories",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "categories"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer 299|hOVmmpHTMXXryCMStH14Jvie4nDcAsFHKU5wTMoCd31523f8"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "type": "text",
+                      "key": "_method",
+                      "value": "PUT"
+                    },
+                    {
+                      "type": "text",
+                      "key": "name",
+                      "value": "Kids Fashion 2",
+                      "disabled": true
+                    },
+                    {
+                      "type": "file",
+                      "key": "image",
+                      "src": "postman-cloud:///1f11d10b-35ff-4a90-af22-caa37132b3a1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "commission",
+                      "value": "1",
+                      "type": "text",
+                      "uuid": "99e9aed7-dcab-4193-a65c-47d844cf6e65",
+                      "disabled": true
+                    },
+                    {
+                      "key": "tcs",
+                      "value": "1",
+                      "type": "text",
+                      "uuid": "60b0cd38-1807-459c-8d3e-2fb9eef709ef",
+                      "disabled": true
+                    },
+                    {
+                      "key": "group_size_id",
+                      "value": "2",
+                      "type": "text",
+                      "uuid": "f5d356d2-4bf8-4793-ad36-98dd62b1e69a"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/backend/categories/{{id}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "categories",
+                    "{{id}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl --location \"http://127.0.0.1:8000/api/categories/1\" \\\r\n--header \"Accept: application/json\" \\\r\n--header \"Authorization: Bearer 299|hOVmmpHTMXXryCMStH14Jvie4nDcAsFHKU5wTMoCd31523f8\" \\\r\n--form \"_method=PUT\" \\\r\n--form \"name=Kids Fashion 2\" \\\r\n--form \"image=@C:/Users/Windows 11/Pictures/pune.png\""
+              },
+              "response": []
+            },
+            {
+              "name": "Delete",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{url}}/categories/4",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    "4"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GST",
+          "item": [
+            {
+              "name": "index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/backend/gsts",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "gsts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"GTS05\",\n    \"code\": \"GTS05\",\n    \"percentage\": 5,\n    \"description\": \"Standard GST rate\",\n    \"status\": true,\n    \"type\": \"gst\"\n}\n"
+                },
+                "url": {
+                  "raw": "{{url}}/backend/gsts",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "gsts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Dummy2\",\n    \"code\": \"Dummy2\",\n    \"percentage\": 1,\n    \"description\": \"Dummy2\",\n    \"status\": true,\n    \"type\": \"gst\"\n}"
+                },
+                "url": {
+                  "raw": "{{url}}/backend/gsts/14",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "gsts",
+                    "14"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/backend/gsts/14",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "gsts",
+                    "14"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Size",
+          "item": [
+            {
+              "name": "index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/backend/sizes",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "sizes"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "1",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Store",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n\"name\":\"[10Gram,20Gram,30gram]\",\n\"status\":1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/backend/sizes",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "sizes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n\"name\":\"Small\",\n\"group_id\":\"1\",\n\"status\":1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/backend/sizes/56",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "sizes",
+                    "56"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/sizes/3",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "sizes",
+                    "3"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "FAQ",
+          "item": [
+            {
+              "name": "index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/backend/faqs",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "faqs"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "1",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Store",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"question\": \"How do I place an order?\",\n    \"answer\": \"Browse products, add them to your cart, and complete the checkout process.\",\n    \"status\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/backend/faqs",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "faqs"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"question\": \"How can I track my order?\",\n    \"answer\": \"You can track your order from the My Orders section after logging into your account.\",\n    \"status\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/backend/faqs/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "faqs",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/sizes/3",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "sizes",
+                    "3"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Blogs",
+          "item": [
+            {
+              "name": "Index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authorization_secret}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/backend/blogs",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "blogs"
+                  ]
+                },
+                "description": "Generated from cURL: curl --location 'https://app.ismdigital.in/api/admin/blogs' \\\r\n--header 'Accept: application/json' \\\r\n--header 'Authorization: Bearer {{authorization_secret}}' \\\r\n--form 'title=\"Electronics\"' \\\r\n--form 'slug=\"electronics\"' \\\r\n--form 'image=@\"postman-cloud:///1f1356fa-8fd9-48b0-bda8-925ed07c84d3\"' \\\r\n--form 'description=\"Testing Data\"' \\\r\n--form 'status=\"1\"'"
+              },
+              "response": []
+            },
+            {
+              "name": "Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authorization_secret}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "type": "text",
+                      "key": "title",
+                      "value": "Electronics 2"
+                    },
+                    {
+                      "type": "text",
+                      "key": "slug",
+                      "value": "electronics2"
+                    },
+                    {
+                      "type": "file",
+                      "key": "image",
+                      "src": "postman-cloud:///1f1356fa-8fd9-48b0-bda8-925ed07c84d3"
+                    },
+                    {
+                      "type": "text",
+                      "key": "description",
+                      "value": "Testing Data"
+                    },
+                    {
+                      "type": "text",
+                      "key": "status",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/backend/blogs",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "blogs"
+                  ]
+                },
+                "description": "Generated from cURL: curl --location 'https://app.ismdigital.in/api/admin/blogs' \\\r\n--header 'Accept: application/json' \\\r\n--header 'Authorization: Bearer {{authorization_secret}}' \\\r\n--form 'title=\"Electronics\"' \\\r\n--form 'slug=\"electronics\"' \\\r\n--form 'image=@\"postman-cloud:///1f1356fa-8fd9-48b0-bda8-925ed07c84d3\"' \\\r\n--form 'description=\"Testing Data\"' \\\r\n--form 'status=\"1\"'"
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authorization_secret}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "type": "text",
+                      "key": "title",
+                      "value": "Updated Electronics"
+                    },
+                    {
+                      "type": "text",
+                      "key": "slug",
+                      "value": "updated-electronics"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://app.ismdigital.in/api/admin/blogs/1",
+                  "protocol": "https",
+                  "host": [
+                    "app",
+                    "ismdigital",
+                    "in"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "blogs",
+                    "1"
+                  ]
+                },
+                "description": "Generated from cURL: curl --location 'https://app.ismdigital.in/api/admin/blogs/1' \\\r\n--header 'Accept: application/json' \\\r\n--header 'Authorization: Bearer {{authorization_secret}}' \\\r\n--form 'title=\"Updated Electronics\"' \\\r\n--form 'slug=\"updated-electronics\"'"
+              },
+              "response": []
+            },
+            {
+              "name": "view",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authorization_secret}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "type": "text",
+                      "key": "title",
+                      "value": "Electronics"
+                    },
+                    {
+                      "type": "text",
+                      "key": "slug",
+                      "value": "electronics"
+                    },
+                    {
+                      "type": "file",
+                      "key": "image",
+                      "src": "postman-cloud:///1f1356fa-8fd9-48b0-bda8-925ed07c84d3"
+                    },
+                    {
+                      "type": "text",
+                      "key": "description",
+                      "value": "Testing Data"
+                    },
+                    {
+                      "type": "text",
+                      "key": "status",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/backend/blogs/3",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "backend",
+                    "blogs",
+                    "3"
+                  ]
+                },
+                "description": "Generated from cURL: curl --location 'https://app.ismdigital.in/api/admin/blogs' \\\r\n--header 'Accept: application/json' \\\r\n--header 'Authorization: Bearer {{authorization_secret}}' \\\r\n--form 'title=\"Electronics\"' \\\r\n--form 'slug=\"electronics\"' \\\r\n--form 'image=@\"postman-cloud:///1f1356fa-8fd9-48b0-bda8-925ed07c84d3\"' \\\r\n--form 'description=\"Testing Data\"' \\\r\n--form 'status=\"1\"'"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Front-end",
+      "item": [
+        {
+          "name": "Content",
+          "item": [
+            {
+              "name": "Slider",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/sliders?category_id=1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "sliders"
+                  ],
+                  "query": [
+                    {
+                      "key": "order",
+                      "value": "asc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "6",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Pages",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/pages",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "pages"
+                  ],
+                  "query": [
+                    {
+                      "key": "order",
+                      "value": "asc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "6",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Pages Details",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/pages/{{slug}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "pages",
+                    "{{slug}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "order",
+                      "value": "asc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "6",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Brand",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/brands?order=asc&limit=6",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "brands"
+                  ],
+                  "query": [
+                    {
+                      "key": "order",
+                      "value": "asc"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "6"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Settings",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/settings",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "settings"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Category",
+          "item": [
+            {
+              "name": "Categories",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/categories?order=asc&limit=50",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "categories"
+                  ],
+                  "query": [
+                    {
+                      "key": "order",
+                      "value": "asc"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Products",
+          "item": [
+            {
+              "name": "Product List",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/products",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "Men Polo Neck Full Sleeve Cotton Blend Regular Tshirt",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "brand",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "min_price",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "max_price",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort",
+                      "value": "price_low_high",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort",
+                      "value": "price_high_low",
+                      "disabled": true
+                    },
+                    {
+                      "key": "attribute_option",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "is_featured",
+                      "value": "true",
+                      "disabled": true
+                    },
+                    {
+                      "key": "is_trending",
+                      "value": "true",
+                      "disabled": true
+                    },
+                    {
+                      "key": "is_new_arrival",
+                      "value": "true",
+                      "disabled": true
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "1",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Product Details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/shop/products/{{productId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "products",
+                    "{{productId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Cart",
+          "item": [
+            {
+              "name": "View Cart Item",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/cart",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "cart"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add Cart Item",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"product_id\": 184,\r\n    \"variant_id\": 655,\r\n    \"quantity\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/shop/cart",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "cart"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Cart Item",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"quantity\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/shop/cart/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "cart",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Remove Single Cart Item",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/cart/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "cart",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Clear Entire Cart",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/cart",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "cart"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Checkout",
+          "item": [
+            {
+              "name": "Summary",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"shipping_address_id\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/shop/checkout/summary",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "checkout",
+                    "summary"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Submit",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"shipping_address_id\": 3,\r\n    \"payment_method\": \"cod\",// razorpay\r\n    \"coupon_code\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/shop/checkout",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "checkout"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Reviews",
+          "item": [
+            {
+              "name": "Index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/products/{{productId}}/reviews",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "products",
+                    "{{productId}}",
+                    "reviews"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Store Review",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "rating",
+                      "value": "5",
+                      "type": "text"
+                    },
+                    {
+                      "key": "review",
+                      "value": "Great product!",
+                      "type": "text"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "value": null
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/shop/products/{{productId}}/reviews",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "products",
+                    "{{productId}}",
+                    "reviews"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Single Review",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/reviews/{{reviewId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "reviews",
+                    "{{reviewId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Review",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "rating",
+                      "value": "4",
+                      "type": "text"
+                    },
+                    {
+                      "key": "review",
+                      "value": "Updated review text",
+                      "type": "text"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": "postman-cloud:///1f1580a7-6ab2-4180-92c8-0747defc3c52"
+                    },
+                    {
+                      "key": "",
+                      "value": "",
+                      "description": "API ERROR : \"message\": \"Call to undefined method App\\\\Http\\\\Controllers\\\\Api\\\\Shop\\\\ProductReviewController::authorize()\"",
+                      "type": "text",
+                      "uuid": "24947752-656c-4311-8b19-a9e871cc5451",
+                      "disabled": true
+                    },
+                    {
+                      "key": "_method",
+                      "value": "put",
+                      "type": "text",
+                      "uuid": "3358e032-d66e-4b81-88ee-50869fa96d7a"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/shop/reviews/{{reviewId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "reviews",
+                    "{{reviewId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Review",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": " ",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/shop/reviews/{{reviewId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "reviews",
+                    "{{reviewId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Payment",
+          "item": [
+            {
+              "name": "Create Payment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer 47|Gr1FrxseOevE2Vm4g98KVmo0xSZcQ26xT7qxlE3e7533ba92"
+                  },
+                  {
+                    "key": "content-type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/shop/payment/create/41",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "payment",
+                    "create",
+                    "41"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Payment Status Check",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer 47|Gr1FrxseOevE2Vm4g98KVmo0xSZcQ26xT7qxlE3e7533ba92"
+                  },
+                  {
+                    "key": "content-type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"razorpay_order_id\": \"order_SfzIeucjjppMl2\",\r\n  \"razorpay_payment_id\": \"order_SfzIeucjjppMl2\",\r\n  \"razorpay_signature\": \"order_SfzIeucjjppMl2\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/shop/payment/verify",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "payment",
+                    "verify"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Payment Callback / Webhook",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer 47|Gr1FrxseOevE2Vm4g98KVmo0xSZcQ26xT7qxlE3e7533ba92"
+                  },
+                  {
+                    "key": "content-type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"phone\":\"9826406317\"}"
+                },
+                "url": {
+                  "raw": "{{url}}/razorpay/webhook",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "razorpay",
+                    "webhook"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Refund API",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Customer Panel",
+      "item": [
+        {
+          "name": "Ordres",
+          "item": [
+            {
+              "name": "My Order",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{url}}/customer/orders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cancel Order",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept-Charset",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n     \"reason\":\"Order BY Mistak\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/customer/orders/{{OrderId}}/cancel",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "orders",
+                    "{{OrderId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Return",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer 566|EIPoSg7vaMBAi9TUUIH1asjLbiRkCWtgvQcKnPMg5c2b4d55"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "type": "text",
+                      "key": "order_id",
+                      "value": "10"
+                    },
+                    {
+                      "type": "text",
+                      "key": "type",
+                      "value": "return"
+                    },
+                    {
+                      "type": "text",
+                      "key": "reason",
+                      "value": "Product is damaged"
+                    },
+                    {
+                      "type": "file",
+                      "key": "images[]",
+                      "src": "postman-cloud:///1f1356fa-8fd9-48b0-bda8-925ed07c84d3"
+                    },
+                    {
+                      "type": "file",
+                      "key": "images[]",
+                      "src": "postman-cloud:///1f128db8-dc2a-4a90-acd7-46072e6768a9"
+                    },
+                    {
+                      "key": "",
+                      "value": "",
+                      "description": "API Error : \"message\": \"The route api/customer/orders/return/request could not be found.\"",
+                      "type": "text",
+                      "uuid": "27445f6c-de9a-4253-9a29-8458c065f1e4"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/orders/return/request",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "orders",
+                    "return",
+                    "request"
+                  ]
+                },
+                "description": "Generated from cURL: curl --location 'http://127.0.0.1:8000/api/customer/orders/return/request' \\\r\n--header 'Accept: application/json' \\\r\n--header 'Authorization: Bearer 566|EIPoSg7vaMBAi9TUUIH1asjLbiRkCWtgvQcKnPMg5c2b4d55' \\\r\n--form order_id=36 \\\r\n--form type=return \\\r\n--form reason=\"Product is damaged\" \\\r\n--form images[]=@/path/to/image1.jpg \\\r\n--form images[]=@/path/to/image2.jpg"
+              },
+              "response": []
+            },
+            {
+              "name": "download-recipt",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/customer/orders/{{OrderID}}/invoice",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "orders",
+                    "{{OrderID}}",
+                    "invoice"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "item": [
+            {
+              "name": "My Profile",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/customer/profile",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "profile"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Profile",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Rahul Sharma\",\r\n    \"gender\": \"male\",\r\n    \"occupation\": \"Engineer\",\r\n    \"pincode\": \"482001\",\r\n    \"city\": \"Jabalpur\",\r\n    \"state\": \"Madhya Pradesh\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/customer/profile/update",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "profile",
+                    "update"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Ticket",
+          "item": [
+            {
+              "name": "List Tickets",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/customer/tickets",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "tickets"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "View Single Ticket",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/customer/tickets/{{ticketId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "tickets",
+                    "{{ticketId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Ticket",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"order_id\": 45,\r\n    \"subject\": \"Payment issue\",\r\n    \"message\": \"I was charged twice\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/customer/tickets",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "tickets"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Reply",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "message",
+                      "value": "Hello",
+                      "type": "text",
+                      "uuid": "bd5e142b-9b9e-4626-912b-d1e611fe0bca"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "uuid": "88af3061-83d1-4321-b72a-bfc8c29626ab",
+                      "src": "postman-cloud:///1f1356fa-8fd9-48b0-bda8-925ed07c84d3",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/tickets/{{id}}/reply",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "tickets",
+                    "{{id}}",
+                    "reply"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Profile",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Rahul Sharma\",\r\n    \"gender\": \"male\",\r\n    \"occupation\": \"Engineer\",\r\n    \"pincode\": \"482001\",\r\n    \"city\": \"Jabalpur\",\r\n    \"state\": \"Madhya Pradesh\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/customer/profile/update",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "profile",
+                    "update"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "My Address",
+          "item": [
+            {
+              "name": "Index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/customer/addresses",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "addresses"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Store",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"receiver_name\": \"John Doe\",\r\n    \"address_line_1\": \"123 Main Street\",\r\n    \"address_line_2\": \"Apartment 4B\",\r\n    \"city\": \"New York\",\r\n    \"state\": \"NY\",\r\n    \"pincode\": \"10001\",\r\n    \"country\": \"USA\",\r\n    \"phone\": \"9876543210\",\r\n    \"landmark\": \"Near Central Park\",\r\n    \"address_type\": \"home\",\r\n    \"latitude\": 40.7128,\r\n    \"longitude\": -74.0060,\r\n    \"is_default\": true\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/customer/addresses",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "addresses"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UPDATE",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"city\": \"Los Angeles\",\r\n    \"state\": \"CA\",\r\n    \"is_default\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/customer/addresses/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "addresses",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Remove",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/customer/addresses/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "addresses",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Wish List",
+          "item": [
+            {
+              "name": "Index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/customer/wishlist",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "wishlist"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Store & Remove",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"product_id\": 22\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/customer/wishlist/toggle",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "wishlist",
+                    "toggle"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Payment Details",
+          "item": []
+        }
+      ]
+    },
+    {
+      "name": "Shiprocket",
+      "item": [
+        {
+          "name": "webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"shipment_id\": \"TEST123\",\r\n  \"awb\": \"AWB123456\",\r\n  \"current_status\": \"Delivered\",\r\n  \"courier_name\": \"Delhivery\",\r\n  \"tracking_url\": \"https://tracking-url.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.famshoppy.com/api/shiprocket/webhook/famshoppy",
+              "protocol": "https",
+              "host": [
+                "api",
+                "famshoppy",
+                "com"
+              ],
+              "path": [
+                "api",
+                "shiprocket",
+                "webhook",
+                "famshoppy"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CMS",
+      "item": [
+        {
+          "name": "Video",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Intro Video\",\n  \"video_link\": \"https://example.com/video.mp4\",\n  \"for\": \"employee\",\n  \"page_name\": \"dashboard\"\n}"
+            },
+            "url": {
+              "raw": "{{url}}/cms/videos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cms",
+                "videos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payment",
+      "item": []
+    },
+    {
+      "name": "Global",
+      "item": [
+        {
+          "name": "Blogs",
+          "item": [
+            {
+              "name": "index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/global/blogs-list",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "global",
+                    "blogs-list"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "view",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/global/blogs-list/{{blogId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "global",
+                    "blogs-list",
+                    "{{blogId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "categories",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{url}}/global/categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "States",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{url}}/global/states?search=m",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "states"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "m"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "gst-list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/global/gst-list",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "gst-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "shipping-calculate",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"pickup_pincode\": \"458001\",\r\n  \"delivery_pincode\": \"\",\r\n  \"length\": 10,\r\n  \"breadth\": 10,\r\n  \"height\": 10,\r\n  \"weight\": 1,\r\n  \"cod\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/global/shipping-calculate",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "shipping-calculate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "suggest-selling-price-calculate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"category_id\": 285,\r\n    \"price\": 600,\r\n    \"pickup_pincode\": \"458001\",\r\n    \"delivery_pincode\": \"\",\r\n    \"weight\": 0.1,\r\n    \"length\": 10,\r\n    \"breadth\": 10,\r\n    \"height\": 10,\r\n    \"cod\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/global/suggest-selling-price-calculate",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "suggest-selling-price-calculate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Size List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/global/size-list",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "size-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Size List Copy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/global/size-list",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "size-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "attributes-list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/global/attributes-list",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "attributes-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "brand-list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/global/brands-list",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "brands-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "faqs-list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/global/faqs-list",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "global",
+                "faqs-list"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{auth_secret_0kog}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url",
+      "value": ""
+    },
+    {
+      "key": "api_key",
+      "value": ""
+    },
+    {
+      "key": "auth_secret_0ab9",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0dux",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0mfq",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_01xg",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0rxj",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0w1t",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0626",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_1boc",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0vdi",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0k4x",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0lni",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_09b4",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_11xk",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_01vr",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0kog",
+      "secret": true
+    }
+  ]
+}
